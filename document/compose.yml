@@ -1,6 +1,6 @@
 services:
   document:
-    image: ghcr.io/danielpower/document:latest@sha256:7c8488f3efd7ea48f3d85117227eb42d498fbb0d063f3cc4c1d1392f0271480e
+    image: ghcr.io/danielpower/document:latest@sha256:b32a70311a7a90090cc0dc938855ff86b272b09f2d4038724bf449cbefee6f61
     container_name: document
     restart: unless-stopped
     environment:
