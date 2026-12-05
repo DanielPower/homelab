@@ -5,6 +5,10 @@ services:
     restart: always
     read_only: true
     cap_drop: [all]
+    # Fixed resolver: Docker snapshots the host resolv.conf at container start,
+    # which can be empty at boot before DHCP/Tailscale write it.
+    volumes:
+      - ./resolv.conf:/etc/resolv.conf:ro
     environment:
       - CLOUDFLARE_API_TOKEN=${CLOUDFLARE_API_TOKEN}
       - DOMAINS=crispy.coffee,*.crispy.coffee,danielpower.ca,*.danielpower.ca,osu.observer,*.osu.observer,libby.bot,*.libby.bot,rainbowsands.quest,*.rainbowsands.quest,jiwajiwa.app,*.jiwajiwa.app
