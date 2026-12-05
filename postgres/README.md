@@ -6,7 +6,7 @@ The image includes pgvector. Extensions like it aren't "trusted", so an app can'
 
 ## Adding an app
 
-1. **Role and database.** Create `apps/<name>.sql`, copying `apps/paperless.sql` and replacing the name. Set `CONNECTION LIMIT` to about the app's pool size plus headroom. The limits added together must stay under `max_connections` (100 by default).
+1. **Role and database.** Create `apps/<name>.sql`, copying `apps/libby.sql` and replacing the name. Set `CONNECTION LIMIT` to about the app's pool size plus headroom. The limits added together must stay under `max_connections` (100 by default).
 2. **Password.** Add `<NAME>_DB_PASSWORD=<random>` to `.env` (`openssl rand -base64 33 | tr -d '/+=' | head -c 40`). Pass it to the `postgres` service's `environment` in `compose.yml`.
 3. **Apply.** Run `docker compose up -d` here to pick up the new variable. It restarts Postgres, so every app reconnects. Then run:
 

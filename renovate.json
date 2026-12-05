@@ -19,10 +19,8 @@
       "description": "Apps that run database migrations or are databases get reviewed by hand",
       "matchPackageNames": [
         "ghcr.io/immich-app/*",
-        "ghcr.io/paperless-ngx/paperless-ngx",
         "docker.io/library/mariadb",
-        "postgres",
-        "docker.io/rommapp/romm"
+        "postgres"
       ],
       "automerge": false
     },

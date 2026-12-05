@@ -3,7 +3,7 @@
 # live one, without touching production.
 #
 #   ./restore-db.sh <database> ["<target time>"]
-#   ./restore-db.sh paperless "2026-10-28 14:00:00-02:30"
+#   ./restore-db.sh docket "2026-10-28 14:00:00-02:30"
 #   ./restore-db.sh libby                  # latest state in the archive
 #
 # It restores just that database into a throwaway container (repo mounted
