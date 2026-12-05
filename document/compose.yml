@@ -6,11 +6,6 @@ services:
     environment:
       # Role and database come from postgres/apps/docket.sql.
       DATABASE_URL: postgresql://docket:${DOCKET_DB_PASSWORD}@postgres:5432/docket
-      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY}
-      AI_MODEL: claude-haiku-5-5
-      # Qwen3-Embedding-4B in llama-swap (always-on group), over the proxy network.
-      EMBEDDING_URL: http://llama-swap:8080/v1
-      EMBEDDING_MODEL: qwen3-embedding-4b
       # Scan to FTP: the scanner's FTP profile points at this host, port 21,
       # passive mode, user "scanner". Set both values in document/.env.
       FTP_USER: scanner
