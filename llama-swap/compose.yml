@@ -1,6 +1,6 @@
 services:
     llama-swap:
-        image: ghcr.io/mostlygeek/llama-swap:unified-vulkan-2026-10-01@sha256:11a41d7523f752725115acfe6292f7dfe2edeb3fa833ce327aba39dff29d7a59
+        image: ghcr.io/mostlygeek/llama-swap:unified-vulkan-2026-12-04@sha256:08f9521a68e4ceb4b57c787a7bb5f650d26aeae6ae840caf097e642967091670
         container_name: llama-swap
         restart: unless-stopped
         command: ["--config", "/app/config.yaml", "--listen", "0.0.0.0:8080", "--watch-config"]
