@@ -50,6 +50,7 @@ services:
       S3_FORCE_PATH_STYLE: ${S3_FORCE_PATH_STYLE}
     networks:
       - default
+      - proxy
       - db
     restart: unless-stopped
   web:
