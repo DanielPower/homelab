@@ -11,6 +11,8 @@ models:
       --ctx-size 409600
       --n-gpu-layers 999
       --flash-attn on
+      --batch-size 4096
+      --ubatch-size 2048
       --spec-type draft-mtp
       --spec-draft-n-max 2
       --temp 1.0
