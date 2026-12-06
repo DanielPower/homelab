@@ -6,7 +6,7 @@ services:
       CHAT_URL: http://llama-swap:8080/v1
       CHAT_MODEL: qwen4-35b-a3b
       TRANSCRIBE_URL: http://llama-swap:8080/v1
-      TRANSCRIBE_MODEL: whisper-v3-large
+      TRANSCRIBE_MODEL: whisper-v3-turbo
       DATABASE_URL: postgresql://podcast:${PODCAST_DB_PASSWORD}@postgres:5432/podcast
     labels:
       - "traefik.enable=true"

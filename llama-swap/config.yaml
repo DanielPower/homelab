@@ -41,6 +41,27 @@ models:
       --suppress-nst
       --no-language-probabilities
     ttl: 0
+  whisper-v3-turbo:
+    proxy: http://127.0.0.1:${PORT}
+    checkEndpoint: /v1/audio/transcriptions/
+    cmd: |
+      whisper-server
+      --port ${PORT}
+      --host 0.0.0.0
+      --model /models/ggml-large-v3-turbo.bin
+      --request-path /v1/audio/transcriptions
+      --inference-path ""
+      --convert
+      --vad
+      --vad-model /models/ggml-silero-v6.2.0.bin
+      --vad-threshold 0.60
+      --vad-min-speech-duration-ms 250
+      --vad-min-silence-duration-ms 300
+      --vad-max-speech-duration-s 20
+      --vad-samples-overlap 0.10
+      --suppress-nst
+      --no-language-probabilities
+    ttl: 0
   # Embeddings for Docket's semantic search (OpenAI-compatible /v1/embeddings).
   # Kept loaded next to everything else; see the always-on group.
   qwen3-embedding-4b:
@@ -64,6 +85,7 @@ groups:
     members:
       - "qwen4-35b-a3b"
       - "whisper-v3-large"
+      - "whisper-v3-turbo"
       - "qwen3-embedding-4b"
 # Load qwen4 as soon as llama-swap starts, instead of
 # waiting for the first request. ttl: 0 on the model keeps it from unloading;
