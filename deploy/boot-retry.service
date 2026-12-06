@@ -1,0 +1,10 @@
+[Unit]
+Description=Start containers that failed at boot (e.g. NAS not up yet)
+
+[Service]
+Type=oneshot
+ExecStart=%h/applications/deploy/boot-retry.sh
+TimeoutStartSec=infinity
+
+[Install]
+WantedBy=default.target
