@@ -1,6 +1,6 @@
 services:
   podcast-server:
-    image: ghcr.io/danielpower/podcast-server:main@sha256:878d02bde756dd53318d9179861d321e960d30b47e90fc90efbe8c347d5a4e87
+    image: ghcr.io/danielpower/podcast-server:main@sha256:d835ea07763f3801ceff1d1d65ddb16493bed8d00323e801dc3bfd6b78263f6a
     container_name: podcast-server
     environment:
       CHAT_URL: http://llama-swap:8080/v1
