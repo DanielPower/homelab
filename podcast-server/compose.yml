@@ -7,22 +7,26 @@ services:
       CHAT_MODEL: qwen4-35b-a3b
       TRANSCRIBE_URL: http://llama-swap:8080/v1
       TRANSCRIBE_MODEL: whisper-v3-large
+      DATABASE_URL: postgresql://podcast:${PODCAST_DB_PASSWORD}@postgres:5432/podcast
     labels:
       - "traefik.enable=true"
       - "traefik.http.routers.podcast-server.rule=Host(`podcast.danielpower.ca`)"
       - "traefik.http.routers.podcast-server.entrypoints=websecure"
       - "traefik.http.routers.podcast-server.tls.certresolver=cloudflare"
     volumes:
-      - data:/data
+      - media:/data/media
     networks:
       - proxy
+      - db
     restart: unless-stopped
 networks:
   proxy:
     external: true
+  db:
+    external: true
 volumes:
-  data:
+  media:
     driver_opts:
       type: "nfs"
-      device: ":/fast/lab/podcast-server"
+      device: ":/main/lab/podcast-server/media"
       o: "addr=192.168.0.60,vers=4,rw"
