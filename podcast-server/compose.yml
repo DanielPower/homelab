@@ -10,9 +10,18 @@ services:
       DATABASE_URL: postgresql://podcast:${PODCAST_DB_PASSWORD}@postgres:5432/podcast
     labels:
       - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
       - "traefik.http.routers.podcast-server.rule=Host(`podcast.danielpower.ca`)"
       - "traefik.http.routers.podcast-server.entrypoints=websecure"
       - "traefik.http.routers.podcast-server.tls.certresolver=cloudflare"
+      - "traefik.http.routers.podcast-server.service=podcast-server"
+      - "traefik.http.services.podcast-server.loadbalancer.server.port=8080"
+      - "traefik.http.routers.podcast-status.rule=Host(`podcast.bit.vet`)"
+      - "traefik.http.routers.podcast-status.entrypoints=websecure"
+      - "traefik.http.routers.podcast-status.tls.certresolver=porkbun"
+      - "traefik.http.routers.podcast-status.middlewares=private-only@file"
+      - "traefik.http.routers.podcast-status.service=podcast-status"
+      - "traefik.http.services.podcast-status.loadbalancer.server.port=8081"
     volumes:
       - media:/data/media
     networks:
