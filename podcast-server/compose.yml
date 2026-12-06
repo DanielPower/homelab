@@ -1,0 +1,28 @@
+services:
+  podcast-server:
+    image: ghcr.io/danielpower/podcast-server:main
+    container_name: podcast-server
+    environment:
+      CHAT_URL: http://llama-swap:8080/v1
+      CHAT_MODEL: qwen4-35b-a3b
+      TRANSCRIBE_URL: http://llama-swap:8080/v1
+      TRANSCRIBE_MODEL: whisper-v3-large
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.podcast-server.rule=Host(`podcast.danielpower.ca`)"
+      - "traefik.http.routers.podcast-server.entrypoints=websecure"
+      - "traefik.http.routers.podcast-server.tls.certresolver=cloudflare"
+    volumes:
+      - data:/data
+    networks:
+      - proxy
+    restart: unless-stopped
+networks:
+  proxy:
+    external: true
+volumes:
+  data:
+    driver_opts:
+      type: "nfs"
+      device: ":/fast/lab/podcast-server"
+      o: "addr=192.168.0.60,vers=4,rw"
