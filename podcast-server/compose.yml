@@ -1,0 +1,34 @@
+# Sponsor server for the podcast app (DanielPower/podcast, server/). Follows feeds, keeps a copy of
+# each new episode, transcribes it and finds the sponsor reads with the models in llama-swap.
+services:
+  podcast-server:
+    image: ghcr.io/danielpower/podcast-server:main
+    container_name: podcast-server
+    environment:
+      # llama-swap is on the proxy network too, so this skips Traefik and llm.bit.vet.
+      CHAT_URL: http://llama-swap:8080/v1
+      CHAT_MODEL: qwen4-35b-a3b
+      TRANSCRIBE_URL: http://llama-swap:8080/v1
+      TRANSCRIBE_MODEL: whisper-v3-large
+    labels:
+      # Public: the app reaches it from anywhere. No compression; it serves audio with Range requests.
+      - "traefik.enable=true"
+      - "traefik.http.routers.podcast-server.rule=Host(`podcast.danielpower.ca`)"
+      - "traefik.http.routers.podcast-server.entrypoints=websecure"
+      - "traefik.http.routers.podcast-server.tls.certresolver=cloudflare"
+      - "traefik.http.services.podcast-server.loadbalancer.server.port=8080"
+    volumes:
+      # SQLite database and episode audio (deleted 30 days after anyone last downloads it).
+      - data:/data
+    networks:
+      - proxy
+    restart: unless-stopped
+networks:
+  proxy:
+    external: true
+volumes:
+  data:
+    driver_opts:
+      type: "nfs"
+      device: ":/fast/lab/podcast-server"
+      o: "addr=192.168.0.60,vers=4,rw"
