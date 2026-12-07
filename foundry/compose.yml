@@ -1,6 +1,6 @@
 services:
   foundry:
-    image: docker.io/felddy/foundryvtt:14.368.0@sha256:8ec86078b0c461644d896cbe3a9f9bcae7d1ce8dc8d91eeb0b0f1d94c91c072f
+    image: docker.io/felddy/foundryvtt:14.371.0@sha256:e3bc0f6e4b23ab0c1fac4926441b85afd3834268ec62dc643435241891d44cb8
     restart: unless-stopped
     volumes:
       - ./data:/data
