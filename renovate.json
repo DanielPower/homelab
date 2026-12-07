@@ -25,16 +25,6 @@
       "automerge": false
     },
     {
-      "description": "linuxserver tags look like 4.0.19.2979-ls320",
-      "matchDatasources": ["docker"],
-      "matchPackageNames": [
-        "docker.io/linuxserver/sonarr",
-        "docker.io/linuxserver/radarr",
-        "docker.io/linuxserver/prowlarr"
-      ],
-      "versioning": "regex:^(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)\\.(?<build>\\d+)-ls(?<revision>\\d+)$"
-    },
-    {
       "description": "qbittorrent tags look like 5.3.0_v2.1.2-ls485",
       "matchDatasources": ["docker"],
       "matchPackageNames": ["lscr.io/linuxserver/qbittorrent"],
