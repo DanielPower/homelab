@@ -1,4 +1,4 @@
-FROM postgres:18.7@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328
+FROM postgres:19.0@sha256:ffa9a6909478743bc0d0ad74a0540bba05b2986730665aa4ad8b092ec0422553
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends pgbackrest curl ca-certificates postgresql-18-pgvector \
