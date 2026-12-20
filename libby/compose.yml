@@ -1,7 +1,7 @@
 name: libby
 services:
   db-migrate:
-    image: ghcr.io/rainbow-sands/libby/db:main@sha256:8f75762dfdeaca4dca85af50abba760c638ffcfbf488feb498a228536513a7cd
+    image: ghcr.io/rainbow-sands/libby/db:main@sha256:9a1ec269e857cb7eaa4f2a4de7f6bea37f62e1dee31f9505035a8cba7e0e74c3
     environment:
       DATABASE_URL: ${DATABASE_URL}
     networks:
@@ -9,7 +9,7 @@ services:
       - db
     restart: "no"
   discord:
-    image: ghcr.io/rainbow-sands/libby/discord:main@sha256:462ef383188c798fbc11e13149bc0e1afc7997f905889b5c31e4b28ccb3bb0ee
+    image: ghcr.io/rainbow-sands/libby/discord:main@sha256:5a939fb81710e0a1352f1cbfca3bc746252c42ab9b6a935fb8c6f1c90d06f25c
     depends_on:
       db-migrate:
         condition: service_completed_successfully
@@ -30,7 +30,7 @@ services:
       - db
     restart: unless-stopped
   worker:
-    image: ghcr.io/rainbow-sands/libby/worker:main@sha256:24605a0d54e252890dce822d99734d6794b9bde8e9b524b92d423a212580e1fc
+    image: ghcr.io/rainbow-sands/libby/worker:main@sha256:41a5b953a75f7092e26dda0c53c5950150abbf560b99a4e7248a6b9937d176c0
     depends_on:
       db-migrate:
         condition: service_completed_successfully
@@ -54,7 +54,7 @@ services:
       - db
     restart: unless-stopped
   web:
-    image: ghcr.io/rainbow-sands/libby/web:main@sha256:938b1a61672baa53d2330b2f4f09028aca839e8b406e923775bfd3a48b62012f
+    image: ghcr.io/rainbow-sands/libby/web:main@sha256:410bd9944ff5cdfeedb6145373f68edd556b40e00baaf3e651a95ffd2f685d06
     depends_on:
       db-migrate:
         condition: service_completed_successfully
